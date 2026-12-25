@@ -12,6 +12,7 @@
 
 #ifndef CUBE_3D_H
 # define CUBE_3D_H
+# include "minilibx-linux/mlx.h"
 
 typedef struct s_player
 {

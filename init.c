@@ -26,5 +26,8 @@ void	*init_test_data(t_game *game)
 
 void	*init_mlx_test_data(t_game *game)
 {
-	
+	game->mlx.mlx_ptr = mlx_init();
+	game->mlx.win_ptr = mlx_new_window(game->mlx.mlx_ptr,
+			game->maplength, game->mapheight, "Cube3D");
+
 }
