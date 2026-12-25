@@ -25,18 +25,24 @@ typedef struct s_player
 
 }	t_player;
 
-typedef struct s_mlx_data
+typedef struct s_image
 {
+	void	*ptr;
+	char	*addr;
+	int		bpp;
+	int		line_len;
+	int		endian;
+
+}	t_image;
+
+typedef struct s_mlx_data //pour la minilibx
+{
+	void	*mlx_ptr;
+	void	*win_ptr;
+	t_image	image;
 
 }	t_mlx_data;
 
-typedef struct s_game
-{
-	int	maplength;
-	int	mapheight;
-	int	*map;
-
-}	t_game;
 
 typedef struct s_touch
 {
@@ -44,6 +50,20 @@ typedef struct s_touch
 	int	reculer;
 	int	gauche;
 	int	droite;
+
 }	t_touch;
+
+typedef struct s_game
+{
+	t_mlx_data	mlx;
+	t_touch		touch;
+	t_player	player;
+	int			maplength;
+	int			mapheight;
+	char		**map;
+	int			floor_rgb;
+	int			roof_rgb;
+
+}	t_game;
 
 #endif
