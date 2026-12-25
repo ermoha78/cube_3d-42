@@ -17,11 +17,18 @@ typedef struct s_player
 {
 	double	pos_x; //la position du jouer en x et y 
 	double	pos_y;
+	double	plane_x; //pour le camp visuelle du player en x et y 
+	double	plane_y;
 	double	dir_x; //vers quelle direction il regarde
 	double	dir_y;
 	int		vie;
 
 }	t_player;
+
+typedef struct s_mlx_data
+{
+
+}	t_mlx_data;
 
 typedef struct s_game
 {
@@ -38,10 +45,5 @@ typedef struct s_touch
 	int	gauche;
 	int	droite;
 }	t_touch;
-
-typedef struct s_mlx_data
-{
-
-}	t_mlx_data;
 
 #endif
