@@ -12,11 +12,28 @@
 
 #include "cube_3d.h"
 
-void	*init_test_data(t_game *game)
+void	init_test_data(t_game *game)
 {
-	game->mapheight = 0;
-	game->maplength = 0;
-	game->map[8][8];
+	int	i;
+	int	j;
+
+	i = 0;
+	game->mapheight = 32;
+	game->maplength = 32;
+	game->map = malloc(sizeof(char *) * (game->mapheight + 1));
+	game->map[game->mapheight] = NULL;
+	while (i < game->mapheight)
+	{
+		j = 0;
+		game->map[i] = malloc(sizeof(char) * (game->maplength + 1));
+		while (j < (game->maplength))
+		{
+			game->map[i][j] = '0';
+			j++;
+		}
+		game->map[i][j] = '\0';
+		i++;
+	}
 	game->player.pos_x = 3.5;
 	game->player.pos_y = 3.5;
 	game->player.dir_x = 1;
@@ -24,10 +41,13 @@ void	*init_test_data(t_game *game)
 
 }
 
-void	*init_mlx_test_data(t_game *game)
+void	init_mlx_test_data(t_game *game)
 {
 	game->mlx.mlx_ptr = mlx_init();
+	if (game->mlx.mlx_ptr == NULL)
+		return ;
 	game->mlx.win_ptr = mlx_new_window(game->mlx.mlx_ptr,
 			game->maplength, game->mapheight, "Cube3D");
+	//quelque chose pour recuperer les adresses des assets mlx get data...
 
 }

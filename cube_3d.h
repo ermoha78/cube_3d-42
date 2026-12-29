@@ -12,7 +12,13 @@
 
 #ifndef CUBE_3D_H
 # define CUBE_3D_H
+# define WIN_W 1280
+# define WIN_H 720
 # include "minilibx-linux/mlx.h"
+# include <unistd.h>;
+# include <stdio.h>
+# include <stdlib.h>
+//# include "libft.h"
 
 typedef struct s_player
 {
