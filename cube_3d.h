@@ -39,6 +39,8 @@ typedef struct s_image
 	int		bpp;
 	int		line_len;
 	int		endian;
+	int		width;
+	int		height;
 
 }	t_image;
 

@@ -12,7 +12,8 @@
 
 #include "cube_3d.h"
 
-void	init_test_data(t_game *game)
+//version modulable
+void	init_data(t_game *game)
 {
 	int	i;
 	int	j;
@@ -20,12 +21,17 @@ void	init_test_data(t_game *game)
 	i = 0;
 	game->mapheight = 32;
 	game->maplength = 32;
+	// allocation de memoire pour la map avant de la remplir/fill avec la map du fichier .cub
 	game->map = malloc(sizeof(char *) * (game->mapheight + 1));
+	if (game->map == NULL)
+		return ;
 	game->map[game->mapheight] = NULL;
 	while (i < game->mapheight)
 	{
 		j = 0;
 		game->map[i] = malloc(sizeof(char) * (game->maplength + 1));
+		if (game->map[i] == NULL)
+			return ;// penser a une fonction pour liberer tout ce qui a etait allouee avant (boucle de i a 0)
 		while (j < (game->maplength))
 		{
 			game->map[i][j] = '0';
@@ -47,7 +53,8 @@ void	init_mlx_test_data(t_game *game)
 	if (game->mlx.mlx_ptr == NULL)
 		return ;
 	game->mlx.win_ptr = mlx_new_window(game->mlx.mlx_ptr,
-			game->maplength, game->mapheight, "Cube3D");
+			WIN_W, WIN_H, "Cube3D");
+	game->mlx.image.ptr = mlx_new_image(game->mlx.mlx_ptr, game->mlx.image.width, game->mlx.image.height);
 	//quelque chose pour recuperer les adresses des assets mlx get data...
 
 }
