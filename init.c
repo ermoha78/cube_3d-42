@@ -39,8 +39,12 @@ void	init_data(t_game *game)
 		game->map[i][j] = '\0';
 		i++;
 	}
-	*game->player.dir = (0, 1);
-	*game->player.plane = (0.66, 0);
+	game->player.dir_x = 0;
+	game->player.dir_y = 1;
+	game->player.plane_x = 0.66;
+	game->player.plane_y = 0;
+	game->player.pos_y = 3.5;
+	game->player.pos_y = 3.5;
 	game->floor_rgb = 0x00000000;
 	game->roof_rgb = 0x00FFFFFF;
 }

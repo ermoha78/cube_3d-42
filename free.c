@@ -15,7 +15,6 @@
 int	free_game(t_game *game)
 {
 	int	i;
-	int	j;
 
 	i = 0;
 	if (game->mlx.image.ptr != NULL)
@@ -27,10 +26,12 @@ int	free_game(t_game *game)
 		mlx_destroy_display(game->mlx.mlx_ptr);
 		free(game->mlx.mlx_ptr);
 	}
-	while (game->map[i] != NULL)
+	while (game->map && game->map[i] != NULL)
 	{
 		free(game->map[i]);
 		i++;
+		if (game->map[i] == NULL)
+			free(game->map);
 	}
 	return (0); // on return un int pour la mlx_hook
 }
