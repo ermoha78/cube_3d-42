@@ -14,5 +14,11 @@
 
 void	init_graphique(t_game *game)
 {
+}
 
+int	main(int argc, char **argv)
+{
+	t_game	game;
+
+	ft_bzero(&game, sizeof(t_game)); // pour etre sure que toute la zone memoire est NULL
 }

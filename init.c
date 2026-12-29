@@ -12,7 +12,6 @@
 
 #include "cube_3d.h"
 
-//version modulable
 void	init_data(t_game *game)
 {
 	int	i;
@@ -47,27 +46,38 @@ void	init_data(t_game *game)
 
 }
 
-void	init_mlx_test_data(t_game *game)
+int	init_mlx_test_data(t_game *game)
 {
-	ft_bzero(game, sizeof(t_game)); // pour etre sure que toute la zone memoire est NULL
 	game->mlx.mlx_ptr = mlx_init();
 	if (game->mlx.mlx_ptr == NULL)
-		return ;
+		return (1);
 	game->mlx.win_ptr = mlx_new_window(game->mlx.mlx_ptr,
 			WIN_W, WIN_H, "Cube3D");
 	if (game->mlx.win_ptr == NULL)
-		return ;
+		return (1);
 	game->mlx.image.ptr = mlx_new_image(game->mlx.mlx_ptr,
 			WIN_W, WIN_H);
 	if (game->mlx.image.ptr == NULL)
-		return ;
-	game->mlx.image.addr = mlx_get_data_addr(game->mlx.image.ptr,
-			game->mlx.image.bpp, game->mlx.image.line_len,
-			game->mlx.image.endian);
+		return (1);
+	game->mlx.image.addr = mlx_get_data_addr(&game->mlx.image.ptr,
+			&game->mlx.image.bpp, game->mlx.image.line_len,
+			&game->mlx.image.endian);
 	if (game->mlx.image.addr == NULL)
-		return ;
-		
-
+		return (1);
+	return (0);
 	//quelque chose pour recuperer les adresses des assets mlx get data...
 	//maybe return int pour gerer les erreurs et tout nettoyer sans leaks
+}
+
+void	ft_put_pixel(t_image *image, int x, int y, int rgb)
+{
+	char	*dest;
+
+	if (x < 0 || x > WIN_W || y < 0 || x > WIN_H)
+		return ;
+	dest = (unsigned int *)image->addr + (y * image->line_len + x
+			* (image->bpp / 8));
+	// Pour les couleurs pour linstant code brute
+	*dest = rgb;
+
 }
