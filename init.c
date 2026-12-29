@@ -49,12 +49,25 @@ void	init_data(t_game *game)
 
 void	init_mlx_test_data(t_game *game)
 {
+	ft_bzero(game, sizeof(t_game)); // pour etre sure que toute la zone memoire est NULL
 	game->mlx.mlx_ptr = mlx_init();
 	if (game->mlx.mlx_ptr == NULL)
 		return ;
 	game->mlx.win_ptr = mlx_new_window(game->mlx.mlx_ptr,
 			WIN_W, WIN_H, "Cube3D");
-	game->mlx.image.ptr = mlx_new_image(game->mlx.mlx_ptr, game->mlx.image.width, game->mlx.image.height);
-	//quelque chose pour recuperer les adresses des assets mlx get data...
+	if (game->mlx.win_ptr == NULL)
+		return ;
+	game->mlx.image.ptr = mlx_new_image(game->mlx.mlx_ptr,
+			WIN_W, WIN_H);
+	if (game->mlx.image.ptr == NULL)
+		return ;
+	game->mlx.image.addr = mlx_get_data_addr(game->mlx.image.ptr,
+			game->mlx.image.bpp, game->mlx.image.line_len,
+			game->mlx.image.endian);
+	if (game->mlx.image.addr == NULL)
+		return ;
+		
 
+	//quelque chose pour recuperer les adresses des assets mlx get data...
+	//maybe return int pour gerer les erreurs et tout nettoyer sans leaks
 }
