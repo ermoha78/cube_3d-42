@@ -9,3 +9,28 @@
 /*   Updated: 2026-12-25 01:50:27 by mkharraj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "cube_3d.h"
+
+int	free_game(t_game *game)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	if (game->mlx.image.ptr != NULL)
+		mlx_destroy_image(game->mlx.mlx_ptr, game->mlx.image.ptr);
+	if (game->mlx.win_ptr != NULL)
+		mlx_destroy_window(game->mlx.mlx_ptr, game->mlx.win_ptr);
+	if (game->mlx.mlx_ptr != NULL)
+	{
+		mlx_destroy_display(game->mlx.mlx_ptr);
+		free(game->mlx.mlx_ptr);
+	}
+	while (game->map[i] != NULL)
+	{
+		free(game->map[i]);
+		i++;
+	}
+	return (0); // on return un int pour la mlx_hook
+}

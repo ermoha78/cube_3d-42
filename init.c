@@ -39,11 +39,10 @@ void	init_data(t_game *game)
 		game->map[i][j] = '\0';
 		i++;
 	}
-	game->player.pos_x = 3.5;
-	game->player.pos_y = 3.5;
-	game->player.dir_x = 1;
-	game->player.dir_y = 1;
-
+	*game->player.dir = (0, 1);
+	*game->player.plane = (0.66, 0);
+	game->floor_rgb = 0x00000000;
+	game->roof_rgb = 0x00FFFFFF;
 }
 
 int	init_mlx_test_data(t_game *game)
@@ -59,8 +58,8 @@ int	init_mlx_test_data(t_game *game)
 			WIN_W, WIN_H);
 	if (game->mlx.image.ptr == NULL)
 		return (1);
-	game->mlx.image.addr = mlx_get_data_addr(&game->mlx.image.ptr,
-			&game->mlx.image.bpp, game->mlx.image.line_len,
+	game->mlx.image.addr = mlx_get_data_addr(game->mlx.image.ptr,
+			&game->mlx.image.bpp, &game->mlx.image.line_len,
 			&game->mlx.image.endian);
 	if (game->mlx.image.addr == NULL)
 		return (1);
@@ -73,11 +72,10 @@ void	ft_put_pixel(t_image *image, int x, int y, int rgb)
 {
 	char	*dest;
 
-	if (x < 0 || x > WIN_W || y < 0 || x > WIN_H)
+	if ((x < 0 || x >= WIN_W) || (y < 0 || y >= WIN_H))
 		return ;
-	dest = (unsigned int *)image->addr + (y * image->line_len + x
+	dest = image->addr + (y * image->line_len + x
 			* (image->bpp / 8));
-	// Pour les couleurs pour linstant code brute
-	*dest = rgb;
-
+	*(unsigned int *)dest = rgb; // caster pour lire 4 bytes et non 1 (char *);
+	
 }

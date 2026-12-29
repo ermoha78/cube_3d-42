@@ -26,8 +26,8 @@ typedef struct s_player
 	double	pos_y;
 	double	plane_x; //pour le camp visuelle du player en x et y 
 	double	plane_y;
-	double	dir_x; //vers quelle direction il regarde
-	double	dir_y;
+	double	dir[2];
+	double	plane[2];
 	int		vie;
 
 }	t_player;
@@ -74,5 +74,9 @@ typedef struct s_game
 	int			roof_rgb;
 
 }	t_game;
+
+void	init_data(t_game *game);
+int		init_mlx_test_data(t_game *game);
+int		free_game(t_game *game);
 
 #endif
