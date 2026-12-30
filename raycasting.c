@@ -28,6 +28,10 @@ void	init_ray(t_game *game, t_ray *ray, int x)
 		ray->delta_x = 1e30;
 	else
 		ray->delta_x = fabs(1.0 / ray->ray_dir_x);
+	if (ray->ray_dir_y == 0)
+		ray->delta_y = 1e30;
+	else
+		ray->delta_y = fabs(1.0 / ray->ray_dir_y);
 }
 
 // Calculer la direction des futurs saut et la distance reduite jusqau tout premier bord de sa case(side_dist)
@@ -107,8 +111,8 @@ void	calculate_wall(t_game *game, t_ray *ray)
 		ray->draw_end = WIN_H - 1;
 }
 
-// identifier quelle face dur mur a etait touche et la colorier en consequence
-void	draw_wall(t_game *game, t_ray *ray, int x)
+// identifier quelle face dur mur a etait touche et placer les pixels dans limage // couleurs test
+void	fill_image(t_game *game, t_ray *ray, int x)
 {
 	int	y;
 	int	color;
@@ -133,3 +137,4 @@ void	draw_wall(t_game *game, t_ray *ray, int x)
 		y++;
 	}
 }
+

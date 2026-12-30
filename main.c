@@ -53,6 +53,26 @@ int	ft_keyrelease(int kcode, t_game *game)
 	return (0);
 }
 
+int	render_image(t_game *game)
+{
+	t_ray	ray;
+	int		x;
+
+	x = 0;
+	while (x < WIN_W)
+	{
+		init_ray(game, &ray, x);
+		init_dda_step(game, &ray);
+		ft_dda(game, &ray);
+		calculate_wall(game, &ray);
+		fill_image(game, &ray, x);
+		x++;
+	}
+	mlx_put_image_to_window(game->mlx.mlx_ptr, game->mlx.win_ptr,
+		game->mlx.image.ptr, 0, 0);
+	return (0);
+}
+
 int	main(int argc, char **argv)
 {
 	t_game	game;
