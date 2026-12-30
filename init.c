@@ -49,8 +49,8 @@ void	init_data(t_game *game)
 	game->roof_rgb = 0x00FFFFFF;
 	// Map brute pour tester
 	game->map[0] = "11111111";
-	game->map[1] = "10000001";
-	game->map[2] = "10100101";
+	game->map[1] = "10001001";
+	game->map[2] = "10000101";
 	game->map[3] = "10000001";
 	game->map[4] = "10000001";
 	game->map[5] = "10000001";

@@ -14,6 +14,8 @@
 # define CUBE_3D_H
 # define WIN_W 1280
 # define WIN_H 720
+# define MOVE_SPEED 0.05
+# define ROT_SPEED 0.03
 # include "minilibx-linux/mlx.h"
 # include "libft/libft.h"
 # include <unistd.h>
