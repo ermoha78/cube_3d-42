@@ -90,7 +90,7 @@ void	ft_dda(t_game *game, t_ray *ray)
 }
 
 //fonction pour recuperer la distance du mur sans effet fisheye et ensuite calculer la width&length de la bande de mur en pixels
-void	put_wall(t_game *game, t_ray *ray)
+void	calculate_wall(t_game *game, t_ray *ray)
 {
 	if (ray->side == 0)
 		ray->perp_dist = ray->side_dist_x - ray->delta_x;
@@ -105,4 +105,31 @@ void	put_wall(t_game *game, t_ray *ray)
 	ray->draw_end = ray->line_h / 2 + WIN_H / 2;
 	if (ray->draw_end >= WIN_H)
 		ray->draw_end = WIN_H - 1;
+}
+
+// identifier quelle face dur mur a etait touche et la colorier en consequence
+void	draw_wall(t_game *game, t_ray *ray, int x)
+{
+	int	y;
+	int	color;
+
+	if (ray->side == 0 && ray->ray_dir_x > 0)
+		color = 0x00FF4444;
+	else if (ray->side == 0)
+		color = 0x0044FF44;
+	else if (ray->ray_dir_y > 0)
+		color = 0x004444FF;
+	else
+		color = 0x00FFFF44;
+	y = 0;
+	while (y < WIN_H)
+	{
+		if (y < ray->draw_start)
+			ft_put_pixel(&game->mlx.image, x, y, game->roof_rgb);
+		else if (y <= ray->draw_end)
+			ft_put_pixel(&game->mlx.image, x, y, color);
+		else
+			ft_put_pixel(&game->mlx.image, x, y, game->floor_rgb);
+		y++;
+	}
 }

@@ -104,4 +104,5 @@ int		init_mlx_test_data(t_game *game);
 int		free_game(t_game *game);
 void	init_dda_step(t_game *game, t_ray *ray);
 void	init_ray(t_game *game, t_ray *ray, int x);
+void	ft_put_pixel(t_image *image, int x, int y, int rgb);
 #endif
