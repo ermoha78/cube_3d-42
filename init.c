@@ -18,8 +18,8 @@ void	init_data(t_game *game)
 	int	j;
 
 	i = 0;
-	game->mapheight = 32;
-	game->maplength = 32;
+	game->mapheight = 8;
+	game->maplength = 8;
 	// allocation de memoire pour la map avant de la remplir/fill avec la map du fichier .cub
 	game->map = malloc(sizeof(char *) * (game->mapheight + 1));
 	if (game->map == NULL)
@@ -40,13 +40,22 @@ void	init_data(t_game *game)
 		i++;
 	}
 	game->player.dir_x = 0;
-	game->player.dir_y = 1;
+	game->player.dir_y = -1;
 	game->player.plane_x = 0.66;
 	game->player.plane_y = 0;
-	game->player.pos_y = 3.5;
+	game->player.pos_x = 3.5;
 	game->player.pos_y = 3.5;
 	game->floor_rgb = 0x00000000;
 	game->roof_rgb = 0x00FFFFFF;
+	// Map brute pour tester
+	game->map[0] = "11111111";
+	game->map[1] = "10000001";
+	game->map[2] = "10100101";
+	game->map[3] = "10000001";
+	game->map[4] = "10000001";
+	game->map[5] = "10000001";
+	game->map[6] = "10000001";
+	game->map[7] = "11111111";
 }
 
 int	init_mlx_test_data(t_game *game)
