@@ -23,7 +23,7 @@ void	init_ray(t_game *game, t_ray *ray, int x)
 	ray->map_x = (int)game->player.pos_x;
 	ray->map_y = (int)game->player.pos_y;
 	// pour savoir combien de pas dois-je faire sur mon laser pour traverser exactement 1 colonne de carrelage
-	// 1e30 notation en c pour representer linfini car si ray_dir_x == 0 segfault
+	// 1e30 notation en c pour representer linfini car si ray_dir_x == 0 double / double = inf(infini flottant) qui fausse tout
 	if (ray->ray_dir_x == 0)
 		ray->delta_x = 1e30;
 	else
@@ -76,7 +76,7 @@ void	ft_dda(t_game *game, t_ray *ray)
 		{
 			ray->side_dist_x += ray->delta_x;
 			ray->map_x += ray->step_x;
-			//  ca indiaue si le rayon a frappe une face , si oui 1
+			// ray side pour orientation de la bordure traverse 0 = mur vertical (est/ouest) 1 = horiztal
 			ray->side = 0;
 		}
 		else
@@ -94,7 +94,7 @@ void	ft_dda(t_game *game, t_ray *ray)
 }
 
 //fonction pour recuperer la distance du mur sans effet fisheye et ensuite calculer la width&length de la bande de mur en pixels
-void	calculate_wall(t_game *game, t_ray *ray)
+void	calculate_wall(t_ray *ray)
 {
 	if (ray->side == 0)
 		ray->perp_dist = ray->side_dist_x - ray->delta_x;

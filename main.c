@@ -64,7 +64,7 @@ int	render_image(t_game *game)
 		init_ray(game, &ray, x);
 		init_dda_step(game, &ray);
 		ft_dda(game, &ray);
-		calculate_wall(game, &ray);
+		calculate_wall(&ray);
 		fill_image(game, &ray, x);
 		x++;
 	}
@@ -88,8 +88,8 @@ int	main(int argc, char **argv)
 	}
 	mlx_hook(game.mlx.win_ptr, KeyPress, KeyPressMask, (void*)ft_keypress, &game); // pour le mouvement
 	mlx_hook(game.mlx.win_ptr, KeyRelease, KeyReleaseMask, (void*)ft_keyrelease, &game); // pour le mouvement
-	mlx_hook(game.mlx.win_ptr, DestroyNotify, StructureNotifyMask, (void*)close_game, &game); // DestroyNotify ou 17 
-	//mlx_loop_hook(game.mlx.mlx_ptr, "fonction graphique pour mettre limage", &game); // Boucle pour le rendu graphique a faire
+	//mlx_hook(game.mlx.win_ptr, DestroyNotify, StructureNotifyMask, (void*)close_game, &game); // DestroyNotify ou 17 
+	mlx_loop_hook(game.mlx.mlx_ptr, (void*)render_image, &game); // Boucle pour le rendu graphique a faire
 	mlx_loop(game.mlx.mlx_ptr);
 	//le free uniquement apres le mlx_loop car mlx_loop_end le termine 
 	free_game(&game);
