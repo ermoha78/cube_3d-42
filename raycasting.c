@@ -59,6 +59,7 @@ void	init_dda_step(t_game *game, t_ray *ray)
 	}
 }
 
+// moteur pour rechercher les murs, elle tourne jusqua trouver un mur
 void	ft_dda(t_game *game, t_ray *ray)
 {
 	int	wall_flag;
@@ -66,11 +67,42 @@ void	ft_dda(t_game *game, t_ray *ray)
 	wall_flag = 0;
 	while (wall_flag == 0)
 	{
+		// on compare toujours side_dist x et y pour ne jamais sauter une case
 		if (ray->side_dist_x < ray->side_dist_y)
 		{
 			ray->side_dist_x += ray->delta_x;
 			ray->map_x += ray->step_x;
+			//  ca indiaue si le rayon a frappe une face , si oui 1
 			ray->side = 0;
 		}
+		else
+		{
+			ray->side_dist_y += ray->delta_y;
+			ray->map_y += ray->step_y;
+			ray->side = 1;
+		}
+		if (ray->map_x < 0 || ray->map_x >= game->maplength
+			|| ray->map_y < 0 || ray->map_y >= game->mapheight)
+			break ;
+		if (game->map[ray->map_y][ray->map_x] == '1')
+			wall_flag = 1;
 	}
+}
+
+//fonction pour recuperer la distance du mur sans effet fisheye et ensuite calculer la width&length de la bande de mur en pixels
+void	put_wall(t_game *game, t_ray *ray)
+{
+	if (ray->side == 0)
+		ray->perp_dist = ray->side_dist_x - ray->delta_x;
+	else
+		ray->perp_dist = ray->side_dist_y - ray->delta_y;
+	if (ray->perp_dist < 0.0001)
+		ray->perp_dist = 0.0001;
+	ray->line_h = (int)(WIN_H / ray->perp_dist);
+	ray->draw_start = -ray->line_h / 2 + WIN_H / 2;
+	if (ray->draw_start < 0)
+		ray->draw_start = 0;
+	ray->draw_end = ray->line_h / 2 + WIN_H / 2;
+	if (ray->draw_end >= WIN_H)
+		ray->draw_end = WIN_H - 1;
 }

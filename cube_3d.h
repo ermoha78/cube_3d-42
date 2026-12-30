@@ -96,7 +96,7 @@ typedef struct s_ray
 	int		line_h;
 	int		draw_start;
 	int		draw_end;
-	double	perp_dist; // distance finale
+	double	perp_dist; // distance finale perpendiculaire du mur au plan camera
 }	t_ray;
 
 void	init_data(t_game *game);
