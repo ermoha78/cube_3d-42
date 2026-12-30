@@ -16,7 +16,7 @@
 # define WIN_H 720
 # include "minilibx-linux/mlx.h"
 # include "libft/libft.h"
-# include <unistd.h>;
+# include <unistd.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <X11/X.h>
@@ -76,4 +76,7 @@ typedef struct s_game
 
 }	t_game;
 
+void	init_data(t_game *game);
+int		init_mlx_test_data(t_game *game);
+int		free_game(t_game *game);
 #endif
