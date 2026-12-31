@@ -122,7 +122,7 @@ void	fill_image(t_game *game, t_ray *ray, int x)
 	tex = get_wall_tex(game, ray);
 	ray->tex_x = get_tex_x(game, ray ,tex);
 	step = (double)tex->height / (double)ray->line_h;
-	pos = (ray->draw_start - WIN_H / 2 + ray->line_h / 2) / step;
+	pos = (ray->draw_start - WIN_H / 2 + ray->line_h / 2) * step;
 	y = -1;
 	while (y < WIN_H)
 	{

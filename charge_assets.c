@@ -27,13 +27,13 @@ static int	load_tex(t_game *game, t_image *tex, char *path)
 
 int	init_tex(t_game *game)
 {
-	if (load_tex(game, &game->tex[0], "Assets/WALL_N256b.xpm"))
+	if (load_tex(game, &game->tex[0], "Assets/WALL_N.xpm"))
 		return (1);
-	if (load_tex(game, &game->tex[1], "Assets/WALL_S256b.xpm"))
+	if (load_tex(game, &game->tex[1], "Assets/WALL_S.xpm"))
 		return (1);
-	if (load_tex(game, &game->tex[2], "Assets/WALL_W256b.xpm"))
+	if (load_tex(game, &game->tex[2], "Assets/WALL_W.xpm"))
 		return (1);
-	if (load_tex(game, &game->tex[3], "Assets/WALL_E256b.xpm"))
+	if (load_tex(game, &game->tex[3], "Assets/WALL_E.xpm"))
 		return (1);
 	return (0);
 }

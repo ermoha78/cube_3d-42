@@ -16,12 +16,21 @@ static void	move(t_game *game, double dx, double dy)
 {
 	double	nx;
 	double	ny;
+	//variables pour le margin pour regler bug si wall_hit = 1 et garder une petit distance decart 
+	double	mx;
+	double	my;
 
+	mx = -0.2;
+	if (dx > 0)
+		mx = 0.2;
+	my = -0.2;
+	if (dy > 0)
+		my = 0.2;
 	nx = game->player.pos_x + dx;
 	ny = game->player.pos_y + dy;
-	if (dx != 0 && game->map[(int)game->player.pos_y][(int)nx] != '1')
+	if (dx != 0 && game->map[(int)game->player.pos_y][(int)(nx + mx)] != '1')
 		game->player.pos_x = nx;
-	if (dy != 0 && game->map[(int)ny][(int)game->player.pos_x] != '1')
+	if (dy != 0 && game->map[(int)(ny + my)][(int)game->player.pos_x] != '1')
 		game->player.pos_y = ny;
 }
 
