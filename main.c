@@ -37,6 +37,10 @@ int	ft_keypress(int kcode, t_game *game)
 		game->touch.droite = 1;
 	else if (kcode == XK_a) // x4 pour WASD
 		game->touch.gauche = 1;
+	else if (kcode == XK_Right) // x2 pour les rotations avec les fleches
+		game->touch.rot_droite = 1;
+	else if (kcode == XK_Left)
+		game->touch.rot_gauche = 1;
 	return (0);
 }
 
@@ -50,6 +54,10 @@ int	ft_keyrelease(int kcode, t_game *game)
 		game->touch.droite = 0;
 	else if (kcode == XK_a) // x4 pour WASD
 		game->touch.gauche = 0;
+	else if (kcode == XK_Right) // x2 pour les rotations avec les fleches
+		game->touch.rot_droite = 0;
+	else if (kcode == XK_Left)
+		game->touch.rot_gauche = 0;
 	return (0);
 }
 
@@ -59,6 +67,7 @@ int	render_image(t_game *game)
 	int		x;
 
 	x = 0;
+	update_player(game);
 	while (x < WIN_W)
 	{
 		init_ray(game, &ray, x);

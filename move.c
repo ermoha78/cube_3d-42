@@ -34,30 +34,31 @@ void	rotate_player(t_game *game, double rot)
 	game->player.dir_x = game->player.dir_x * cos(rot)
 		- game->player.dir_y * sin(rot);
 	game->player.dir_y = old_dir_x * sin(rot)
-		- game->player.dir_y * cos(rot);
+		+ game->player.dir_y * cos(rot);
 	old_plane_x = game->player.plane_x;
 	game->player.plane_x = game->player.plane_x * cos(rot)
 		- game->player.plane_y * sin(rot);
 	game->player.plane_y = old_plane_x * sin(rot)
-		- game->player.plane_y * cos(rot);
+		+ game->player.plane_y * cos(rot);
 }
 
-void	update(t_game *game)
+void	update_player(t_game *game)
 {
 	if (game->touch.avancer)
-		try_move(game, game->player.dir_x * MOVE_SPEED,
+		move(game, game->player.dir_x * MOVE_SPEED,
 			game->player.dir_y * MOVE_SPEED);
 	if (game->touch.reculer)
-		try_move(game, -game->player.dir_x * MOVE_SPEED,
+		move(game, -game->player.dir_x * MOVE_SPEED,
 			-game->player.dir_y * MOVE_SPEED);
 	if (game->touch.droite)
-		try_move(game, -game->player.dir_y * MOVE_SPEED,
+		move(game, -game->player.dir_y * MOVE_SPEED,
 			game->player.dir_x * MOVE_SPEED);
 	if (game->touch.gauche)
-		try_move(game, game->player.dir_y * MOVE_SPEED,
+		move(game, game->player.dir_y * MOVE_SPEED,
 			-game->player.dir_x * MOVE_SPEED);
 	if (game->touch.rot_droite)
-			rotate_player(game, ROT_SPEED);
-		
-	
+		rotate_player(game, ROT_SPEED);
+	if (game->touch.rot_gauche)
+		rotate_player(game, -ROT_SPEED);
+
 }

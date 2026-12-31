@@ -14,8 +14,8 @@
 # define CUBE_3D_H
 # define WIN_W 1280
 # define WIN_H 720
-# define MOVE_SPEED 0.05
-# define ROT_SPEED 0.03
+# define MOVE_SPEED 0.025
+# define ROT_SPEED 0.015
 # include "minilibx-linux/mlx.h"
 # include "libft/libft.h"
 # include <unistd.h>
@@ -65,6 +65,8 @@ typedef struct s_touch
 	int	reculer;
 	int	gauche;
 	int	droite;
+	int	rot_gauche;
+	int	rot_droite;
 
 }	t_touch;
 
@@ -110,5 +112,6 @@ void	ft_put_pixel(t_image *image, int x, int y, int rgb);
 void	fill_image(t_game *game, t_ray *ray, int x);
 void	calculate_wall(t_ray *ray);
 void	ft_dda(t_game *game, t_ray *ray);
+void	update_player(t_game *game);
 
 #endif
