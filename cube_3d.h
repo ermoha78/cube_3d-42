@@ -75,6 +75,7 @@ typedef struct s_game
 	t_mlx_data	mlx;
 	t_touch		touch;
 	t_player	player;
+	t_image		tex[4];
 	int			maplength;
 	int			mapheight;
 	char		**map;
@@ -101,17 +102,23 @@ typedef struct s_ray
 	int		draw_start;
 	int		draw_end;
 	double	perp_dist; // distance finale perpendiculaire du mur au plan camera
+	int		tex_x;
+
 }	t_ray;
 
-void	init_data(t_game *game);
-int		init_mlx_test_data(t_game *game);
-int		free_game(t_game *game);
-void	init_dda_step(t_game *game, t_ray *ray);
-void	init_ray(t_game *game, t_ray *ray, int x);
-void	ft_put_pixel(t_image *image, int x, int y, int rgb);
-void	fill_image(t_game *game, t_ray *ray, int x);
-void	calculate_wall(t_ray *ray);
-void	ft_dda(t_game *game, t_ray *ray);
-void	update_player(t_game *game);
+void			init_data(t_game *game);
+int				init_mlx_test_data(t_game *game);
+int				free_game(t_game *game);
+void			init_dda_step(t_game *game, t_ray *ray);
+void			init_ray(t_game *game, t_ray *ray, int x);
+void			ft_put_pixel(t_image *image, int x, int y, int rgb);
+void			fill_image(t_game *game, t_ray *ray, int x);
+void			calculate_wall(t_ray *ray);
+void			ft_dda(t_game *game, t_ray *ray);
+void			update_player(t_game *game);
+int				init_tex(t_game *game);
+unsigned int	get_tex_pixel(t_image *tex, int x, int y);
+t_image			*get_wall_tex(t_game *game, t_ray *ray);
+int				get_tex_x(t_game *game, t_ray *ray, t_image *tex);
 
 #endif

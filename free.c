@@ -19,6 +19,12 @@ int	free_game(t_game *game)
 	i = 0;
 	if (game->mlx.image.ptr != NULL)
 		mlx_destroy_image(game->mlx.mlx_ptr, game->mlx.image.ptr);
+	if (game->tex[i].ptr != NULL)
+	{
+		mlx_destroy_image(game->mlx.mlx_ptr, game->tex[i].ptr);
+		i++;
+	}
+	i = 0;
 	if (game->mlx.win_ptr != NULL)
 		mlx_destroy_window(game->mlx.mlx_ptr, game->mlx.win_ptr);
 	if (game->mlx.mlx_ptr != NULL)

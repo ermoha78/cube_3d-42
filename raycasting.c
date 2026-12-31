@@ -114,24 +114,26 @@ void	calculate_wall(t_ray *ray)
 // identifier quelle face dur mur a etait touche et placer les pixels dans limage // couleurs test
 void	fill_image(t_game *game, t_ray *ray, int x)
 {
-	int	y;
-	int	color;
+	t_image	*tex;
+	double	step;
+	double	pos;
+	int		y;
 
-	if (ray->side == 0 && ray->ray_dir_x > 0)
-		color = 0x00FF4444;
-	else if (ray->side == 0)
-		color = 0x0044FF44;
-	else if (ray->ray_dir_y > 0)
-		color = 0x004444FF;
-	else
-		color = 0x00FFFF44;
-	y = 0;
+	tex = get_wall_tex(game, ray);
+	ray->tex_x = get_tex_x(game, ray ,tex);
+	step = (double)tex->height / (double)ray->line_h;
+	pos = (ray->draw_start - WIN_H / 2 + ray->line_h / 2) / step;
+	y = -1;
 	while (y < WIN_H)
 	{
 		if (y < ray->draw_start)
 			ft_put_pixel(&game->mlx.image, x, y, game->roof_rgb);
 		else if (y <= ray->draw_end)
-			ft_put_pixel(&game->mlx.image, x, y, color);
+		{
+			ft_put_pixel(&game->mlx.image, x, y,
+				get_tex_pixel(tex, ray->tex_x, (int)pos));
+			pos += step;
+		}
 		else
 			ft_put_pixel(&game->mlx.image, x, y, game->floor_rgb);
 		y++;

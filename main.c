@@ -95,6 +95,11 @@ int	main(int argc, char **argv)
 		free_game(&game);
 		return (1);
 	}
+	if (init_tex(&game) != 0)
+	{
+		free_game(&game);
+		return (1);
+	}
 	mlx_hook(game.mlx.win_ptr, KeyPress, KeyPressMask, (void*)ft_keypress, &game); // pour le mouvement
 	mlx_hook(game.mlx.win_ptr, KeyRelease, KeyReleaseMask, (void*)ft_keyrelease, &game); // pour le mouvement
 	//mlx_hook(game.mlx.win_ptr, DestroyNotify, StructureNotifyMask, (void*)close_game, &game); // DestroyNotify ou 17 
