@@ -6,7 +6,7 @@
 /*   By: gregoire <gregoire@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 02:29:51 by mkharraj          #+#    #+#             */
-/*   Updated: 2026/12/31 13:52:20 by gregoire         ###   ########.fr       */
+/*   Updated: 2027/01/01 17:47:54 by gregoire         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,8 @@ int		is_empty(char *line);
 int		set_texture(char **dst, char *str);
 int		parse_line(char *line, t_config *cfg);
 void    free_tab(char **tab);
-int print_error(char *msg);
-int set_color(int *dst, char *str);
+int 	print_error(char *msg);
+int 	set_color(int *dst, char *str);
+int		parse_elements(char **lines, t_config *cfg);
 
 #endif
